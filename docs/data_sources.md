@@ -54,4 +54,19 @@ URL tabel (pilih tahun lewat dropdown di halaman tabel):
 
 ## 3. FAO FishStat
 
-(diisi di Block 3)
+- Sumber: FAO Global Production, rilis GlobalProduction_2026.1.0 (30 Maret 2026)
+- URL: https://www.fao.org/fishery/static/Data/GlobalProduction_2026.1.0.zip
+- Tanggal download: 2026-12-04
+- Script: ingestion/filter_fao.py (baca per chunk 200 ribu baris, hemat RAM)
+- Filter: 12 negara (ASEAN-10 + China + India), tahun 2000-2024
+- Hasil: 1.159.616 -> 44.106 baris (fao_production_asean.csv, 1,69 MB)
+- Code list: fao_species.csv (590 spesies yang dipakai), fao_production_source.csv, fao_country.csv
+- ZIP & folder extract tidak di-commit (53,8 MB); unduh ulang dari URL di atas
+
+### Data quality notes (FAO)
+
+| #   | Masalah                                                                                             | Penanganan                                         |
+| --- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| F1  | MEASURE campur: Q_tlw = ton (43.842 baris), Q_no_1 = jumlah ekor (264 baris)                        | Filter MEASURE = 'Q_tlw' di staging dbt            |
+| F2  | Budidaya dipecah 3 sumber: FRESHWATER, MARINE, BRACKISHWATER                                        | Kelompokkan jadi 'aquaculture' vs 'capture' di dbt |
+| F3  | Jumlah baris per negara tidak mencerminkan volume (detail pelaporan spesies beda-beda antar negara) | Bandingkan pakai SUM(VALUE), bukan COUNT           |
