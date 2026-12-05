@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: fct_fish_production
+    description: >
+      Fakta produksi perikanan Indonesia (BPS) per tahun x provinsi x komoditas x subsektor, 2020-2023.
+      volume_ton dalam ton, value_idr dalam rupiah, price_idr_per_kg = value_idr / (volume_ton x 1000).
+      Data 2020 berstatus angka sementara (is_preliminary).
+    columns:
+      - name: production_id
+        description: Surrogate key dari year, province, commodity, subsector.
+        data_tests: [unique, not_null]
+      - name: province
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_province')
+                field: province
+      - name: commodity
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_commodity')
+                field: commodity
+      - name: volume_ton
+        data_tests: [non_negative]
+      - name: value_idr
+        data_tests: [non_negative]
+      - name: price_idr_per_kg
+        data_tests: [non_negative]
+
+  - name: dim_province
+    description: Dimensi provinsi dengan provinsi induk (pemekaran Papua), kelompok pulau, dan koordinat perkiraan.
+    columns:
+      - name: province
+        data_tests: [unique, not_null]
+      - name: lat_long
+        description: Format "lat,long" untuk field geo Looker Studio.
+
+  - name: dim_commodity
+    description: Dimensi komoditas dengan kelompok bisnis dan nama Inggris.
+    columns:
+      - name: commodity
+        data_tests: [unique, not_null]
+
+  - name: fct_country_production
+    description: Produksi perikanan per negara x tahun x sumber (capture/aquaculture), FAO 2000-2024, dalam ton.
+    columns:
+      - name: country_production_id
+        data_tests: [unique, not_null]
+      - name: quantity_tonnes
+        data_tests: [not_null, non_negative]

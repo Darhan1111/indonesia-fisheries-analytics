@@ -1,0 +1,38 @@
+version: 2
+
+# Unit test (dbt >= 1.8): menguji LOGIKA model dengan data buatan, bukan data asli di BigQuery.
+unit_tests:
+  - name: price_per_kg_is_value_divided_by_kg
+    description: 2 ton Tuna senilai Rp 60 juta -> Rp 30.000/kg; nama provinsi & kelompok komoditas diambil dari seed.
+    model: int_production_pivoted
+    given:
+      - input: ref('stg_bps__production')
+        rows:
+          - {year: 2023, province_raw: 'ACEH', commodity_raw: 'Tuna', subsector: 'tangkap_laut', measure: 'volume', value: 2, is_preliminary: false}
+          - {year: 2023, province_raw: 'ACEH', commodity_raw: 'Tuna', subsector: 'tangkap_laut', measure: 'nilai', value: 60000000, is_preliminary: false}
+      - input: ref('province_mapping')
+        rows:
+          - {province_raw: 'ACEH', province_clean: 'Aceh', province_parent: 'Aceh', island_group: 'Sumatera'}
+      - input: ref('commodity_mapping')
+        rows:
+          - {commodity_raw: 'Tuna', commodity_clean: 'Tuna', commodity_group: 'TTC (Tuna-Tongkol-Cakalang)'}
+    expect:
+      rows:
+        - {province: 'Aceh', commodity: 'Tuna', commodity_group: 'TTC (Tuna-Tongkol-Cakalang)', volume_ton: 2, value_idr: 60000000, price_idr_per_kg: 30000}
+
+  - name: price_per_kg_is_null_when_volume_missing
+    description: Kalau volume tidak tersedia (hanya ada baris nilai), harga harus NULL, bukan 0 atau error.
+    model: int_production_pivoted
+    given:
+      - input: ref('stg_bps__production')
+        rows:
+          - {year: 2021, province_raw: 'ACEH', commodity_raw: 'Lele', subsector: 'budidaya', measure: 'nilai', value: 5000000, is_preliminary: false}
+      - input: ref('province_mapping')
+        rows:
+          - {province_raw: 'ACEH', province_clean: 'Aceh', province_parent: 'Aceh', island_group: 'Sumatera'}
+      - input: ref('commodity_mapping')
+        rows:
+          - {commodity_raw: 'Lele', commodity_clean: 'Lele', commodity_group: 'Ikan Air Tawar'}
+    expect:
+      rows:
+        - {commodity: 'Lele', volume_ton: null, value_idr: 5000000, price_idr_per_kg: null}
