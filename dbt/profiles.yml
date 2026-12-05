@@ -1,11 +1,24 @@
 fisheries:
   target: dev
   outputs:
+    # Lokal (laptop): login gcloud, tulis ke fish_dev (dipakai dashboard)
     dev:
       type: bigquery
-      method: oauth            # lokal: login gcloud; CI (Block 10): service account via google-github-actions/auth
+      method: oauth
       project: darhan-portfolio
       dataset: fish_dev
+      location: US
+      threads: 4
+      job_execution_timeout_seconds: 300
+      priority: interactive
+
+    # GitHub Actions CI: kredensial service account dari google-github-actions/auth,
+    # tulis ke dataset TERPISAH fish_ci supaya PR tidak mengubah data dashboard
+    ci:
+      type: bigquery
+      method: oauth
+      project: darhan-portfolio
+      dataset: fish_ci
       location: US
       threads: 4
       job_execution_timeout_seconds: 300
