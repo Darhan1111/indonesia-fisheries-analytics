@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: stg_bps__production
+    description: >
+      Produksi perikanan BPS (tangkap laut + budidaya) per provinsi x komoditas, 2020-2023.
+      Satuan sudah seragam: volume dalam ton, nilai dalam rupiah. Baris "data tidak tersedia" (NULL) dibuang.
+    columns:
+      - name: year
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2020, 2021, 2022, 2023]
+                quote: false
+      - name: province_raw
+        description: Nama provinsi BPS (huruf besar). Harus ada di seed province_mapping.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('province_mapping')
+                field: province_raw
+      - name: commodity_raw
+        description: Nama komoditas BPS. Harus ada di seed commodity_mapping.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('commodity_mapping')
+                field: commodity_raw
+      - name: subsector
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["tangkap_laut", "budidaya"]
+      - name: measure
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["volume", "nilai"]
+      - name: value
+        description: Nilai setelah normalisasi (ton untuk volume, rupiah untuk nilai).
+        data_tests: [not_null]
+      - name: unit
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["ton", "rupiah"]
+
+  - name: stg_fao__production
+    description: FAO Global Production, 12 negara, 2000-2024, hanya satuan ton (Q_tlw).
+    columns:
+      - name: country_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_fao__country')
+                field: country_code
+      - name: species_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_fao__species')
+                field: species_code
+      - name: production_source
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["capture", "aquaculture"]
+      - name: year
+        data_tests: [not_null]
+      - name: quantity_tonnes
+        data_tests: [not_null]
+
+  - name: stg_fao__country
+    description: 12 negara (ASEAN-10 + China + India).
+    columns:
+      - name: country_code
+        data_tests: [unique, not_null]
+
+  - name: stg_fao__species
+    description: Spesies FAO yang muncul di data produksi (nama Inggris & ilmiah).
+    columns:
+      - name: species_code
+        data_tests: [unique, not_null]
