@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: int_production_pivoted
+    description: >
+      Produksi BPS per tahun x provinsi x komoditas x subsektor dalam format wide
+      (volume_ton, value_idr, price_idr_per_kg), diperkaya dengan seed provinsi & komoditas.
+    columns:
+      - name: province
+        description: Nama provinsi rapi dari seed. NULL berarti nama provinsi tidak ada di seed.
+        data_tests: [not_null]
+      - name: province_parent
+        description: Provinsi induk sebelum pemekaran Papua 2022, untuk deret waktu yang sebanding.
+        data_tests: [not_null]
+      - name: commodity
+        data_tests: [not_null]
+      - name: commodity_group
+        data_tests: [not_null]
+      - name: price_idr_per_kg
+        description: value_idr / (volume_ton x 1000), lewat macro safe_price_per_kg. NULL kalau volume 0.
+
+  - name: int_country_production_yearly
+    description: Produksi FAO per negara x tahun x sumber (capture/aquaculture), dalam ton.
+    columns:
+      - name: country_name
+        data_tests: [not_null]
+      - name: production_source
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["capture", "aquaculture"]
+      - name: quantity_tonnes
+        data_tests: [not_null]
