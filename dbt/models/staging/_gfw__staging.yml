@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_gfw__fishing_effort
+    description: >
+      Fishing effort GFW yang sudah dipotong ke kotak perairan Indonesia (var gfw_lat_* / gfw_lon_*)
+      dan periode var gfw_start_date s.d. gfw_end_date. Grain: bulan x sel grid 0,1 derajat x flag x geartype.
+    columns:
+      - name: month_start
+        description: Tanggal awal bulan (kolom partisi di sumber).
+      - name: flag
+        description: Negara bendera kapal (ISO3). UNKNOWN kalau kosong di sumber.
+      - name: ais_hours
+        description: Jam kapal terlihat (sinyal AIS) di sel tersebut, semua jenis aktivitas.
+      - name: fishing_hours
+        description: Jam yang dideteksi model GFW sebagai aktivitas menangkap ikan.

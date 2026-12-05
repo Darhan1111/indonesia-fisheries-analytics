@@ -13,6 +13,17 @@ snapshot-paths: ["snapshots"]
 
 clean-targets: ["target", "dbt_packages"]
 
+# Parameter Global Fishing Watch (Block 13). Diubah di sini, dipakai di stg_gfw__fishing_effort.
+vars:
+  gfw_start_date: "2020-01-01"
+  gfw_end_date: "2024-12-01"        # partisi bulanan: tanggal = awal bulan
+  # Kotak perkiraan perairan Indonesia. BUKAN batas ZEE resmi (ikut terambil sebagian
+  # perairan Malaysia, Filipina selatan, Timor-Leste, Papua Nugini).
+  gfw_lat_min: -11
+  gfw_lat_max: 6
+  gfw_lon_min: 95
+  gfw_lon_max: 141
+
 # BigQuery sandbox: tidak ada DML -> JANGAN pakai incremental
 models:
   fisheries:
