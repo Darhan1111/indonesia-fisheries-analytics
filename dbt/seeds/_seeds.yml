@@ -1,0 +1,31 @@
+version: 2
+
+seeds:
+  - name: province_mapping
+    description: >
+      Satu baris per nama provinsi di data BPS (huruf besar). province_parent = provinsi induk sebelum
+      pemekaran Papua 2022, supaya deret waktu 2020-2023 sebanding. latitude/longitude = titik tengah
+      perkiraan untuk bubble map Looker Studio.
+    config:
+      column_types:
+        province_raw: string
+        latitude: float64
+        longitude: float64
+    columns:
+      - name: province_raw
+        data_tests: [unique, not_null]
+      - name: province_parent
+        data_tests: [not_null]
+      - name: island_group
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Sumatera", "Jawa", "Bali & Nusa Tenggara", "Kalimantan", "Sulawesi", "Maluku", "Papua"]
+
+  - name: commodity_mapping
+    description: Pengelompokan komoditas BPS (tangkap & budidaya) ke kelompok bisnis.
+    columns:
+      - name: commodity_raw
+        data_tests: [unique, not_null]
+      - name: commodity_group
+        data_tests: [not_null]

@@ -1,0 +1,28 @@
+name: fisheries
+version: "1.0.0"
+config-version: 2
+
+profile: fisheries
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+snapshot-paths: ["snapshots"]
+
+clean-targets: ["target", "dbt_packages"]
+
+# BigQuery sandbox: tidak ada DML -> JANGAN pakai incremental
+models:
+  fisheries:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  fisheries:
+    +quote_columns: false

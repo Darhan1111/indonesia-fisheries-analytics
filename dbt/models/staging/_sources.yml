@@ -1,0 +1,42 @@
+version: 2
+
+sources:
+  - name: fish_raw
+    description: Data mentah hasil ingestion/load_to_bq.py (BPS xlsx + FAO csv). Jangan diubah manual.
+    database: darhan-portfolio
+    schema: fish_raw
+    tables:
+      - name: bps_tangkap_laut
+        description: >
+          BPS produksi perikanan tangkap di laut per provinsi x komoditas, 2020-2023, format long.
+          Satuan asli dipertahankan di kolom unit (ton/kg, ribu_rupiah/rupiah).
+        columns:
+          - name: year
+            data_tests: [not_null]
+          - name: province
+            data_tests: [not_null]
+          - name: measure
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: ["volume", "nilai"]
+          - name: unit
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: ["ton", "kg", "ribu_rupiah", "rupiah"]
+      - name: bps_budidaya
+        description: BPS produksi perikanan budidaya per provinsi x komoditas, 2020-2023, format long.
+        columns:
+          - name: year
+            data_tests: [not_null]
+          - name: province
+            data_tests: [not_null]
+      - name: fao_production
+        description: FAO Global Production (rilis 2026.1.0), 12 negara, 2000-2024. measure Q_tlw = ton, Q_no_1 = jumlah ekor.
+      - name: fao_species
+        description: Code list spesies FAO (hanya spesies yang muncul di fao_production).
+      - name: fao_production_source
+        description: Code list sumber produksi FAO (CAPTURE, FRESHWATER, MARINE, BRACKISHWATER).
+      - name: fao_country
+        description: Code list negara FAO (12 negara).

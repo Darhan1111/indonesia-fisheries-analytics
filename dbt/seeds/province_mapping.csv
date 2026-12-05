@@ -1,0 +1,39 @@
+province_raw,province_clean,province_parent,island_group,latitude,longitude
+ACEH,Aceh,Aceh,Sumatera,4.6951,96.7494
+SUMATERA UTARA,Sumatera Utara,Sumatera Utara,Sumatera,2.1154,99.5451
+SUMATERA BARAT,Sumatera Barat,Sumatera Barat,Sumatera,-0.7399,100.8000
+RIAU,Riau,Riau,Sumatera,0.2933,101.7068
+JAMBI,Jambi,Jambi,Sumatera,-1.6101,103.6131
+SUMATERA SELATAN,Sumatera Selatan,Sumatera Selatan,Sumatera,-3.3194,103.9144
+BENGKULU,Bengkulu,Bengkulu,Sumatera,-3.5778,102.3464
+LAMPUNG,Lampung,Lampung,Sumatera,-4.5586,105.4068
+KEPULAUAN BANGKA BELITUNG,Kepulauan Bangka Belitung,Kepulauan Bangka Belitung,Sumatera,-2.7411,106.4406
+KEPULAUAN RIAU,Kepulauan Riau,Kepulauan Riau,Sumatera,0.9167,104.4500
+DKI JAKARTA,DKI Jakarta,DKI Jakarta,Jawa,-6.2088,106.8456
+JAWA BARAT,Jawa Barat,Jawa Barat,Jawa,-6.9147,107.6098
+JAWA TENGAH,Jawa Tengah,Jawa Tengah,Jawa,-7.1510,110.1403
+DI YOGYAKARTA,DI Yogyakarta,DI Yogyakarta,Jawa,-7.8754,110.4262
+JAWA TIMUR,Jawa Timur,Jawa Timur,Jawa,-7.5361,112.2384
+BANTEN,Banten,Banten,Jawa,-6.4058,106.0640
+BALI,Bali,Bali,Bali & Nusa Tenggara,-8.4095,115.1889
+NUSA TENGGARA BARAT,Nusa Tenggara Barat,Nusa Tenggara Barat,Bali & Nusa Tenggara,-8.6529,117.3616
+NUSA TENGGARA TIMUR,Nusa Tenggara Timur,Nusa Tenggara Timur,Bali & Nusa Tenggara,-8.6574,121.0794
+KALIMANTAN BARAT,Kalimantan Barat,Kalimantan Barat,Kalimantan,-0.2788,111.4753
+KALIMANTAN TENGAH,Kalimantan Tengah,Kalimantan Tengah,Kalimantan,-1.6815,113.3824
+KALIMANTAN SELATAN,Kalimantan Selatan,Kalimantan Selatan,Kalimantan,-3.0926,115.2838
+KALIMANTAN TIMUR,Kalimantan Timur,Kalimantan Timur,Kalimantan,0.5387,116.4194
+KALIMANTAN UTARA,Kalimantan Utara,Kalimantan Utara,Kalimantan,3.0731,116.0414
+SULAWESI UTARA,Sulawesi Utara,Sulawesi Utara,Sulawesi,0.6247,123.9750
+SULAWESI TENGAH,Sulawesi Tengah,Sulawesi Tengah,Sulawesi,-1.4300,121.4456
+SULAWESI SELATAN,Sulawesi Selatan,Sulawesi Selatan,Sulawesi,-3.6688,119.9740
+SULAWESI TENGGARA,Sulawesi Tenggara,Sulawesi Tenggara,Sulawesi,-4.1449,122.1746
+GORONTALO,Gorontalo,Gorontalo,Sulawesi,0.6999,122.4467
+SULAWESI BARAT,Sulawesi Barat,Sulawesi Barat,Sulawesi,-2.8441,119.2321
+MALUKU,Maluku,Maluku,Maluku,-3.2385,130.1453
+MALUKU UTARA,Maluku Utara,Maluku Utara,Maluku,1.5710,127.8088
+PAPUA BARAT,Papua Barat,Papua Barat,Papua,-1.3361,133.1747
+PAPUA BARAT DAYA,Papua Barat Daya,Papua Barat,Papua,-1.0000,131.5000
+PAPUA,Papua,Papua,Papua,-2.5000,139.5000
+PAPUA SELATAN,Papua Selatan,Papua,Papua,-7.5000,139.5000
+PAPUA TENGAH,Papua Tengah,Papua,Papua,-3.9000,136.5000
+PAPUA PEGUNUNGAN,Papua Pegunungan,Papua,Papua,-4.1000,138.9000

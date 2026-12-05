@@ -1,0 +1,16 @@
+commodity_raw,commodity_clean,commodity_group,commodity_name_en
+Cakalang,Cakalang,TTC (Tuna-Tongkol-Cakalang),Skipjack tuna
+Tongkol,Tongkol,TTC (Tuna-Tongkol-Cakalang),Frigate & bullet tuna
+Tuna,Tuna,TTC (Tuna-Tongkol-Cakalang),Tuna
+Udang,Udang,Udang,Shrimp
+Lainnya,Ikan Lainnya (Tangkap),Lainnya,Other marine catch
+Bandeng,Bandeng,Ikan Air Payau,Milkfish
+Lele,Lele,Ikan Air Tawar,Catfish (Clarias)
+Patin,Patin,Ikan Air Tawar,Pangasius
+Nila,Nila,Ikan Air Tawar,Tilapia
+Ikan Mas,Ikan Mas,Ikan Air Tawar,Common carp
+Gurame,Gurame,Ikan Air Tawar,Giant gourami
+Kakap,Kakap,Ikan Laut Budidaya,Seabass / snapper
+Kerapu,Kerapu,Ikan Laut Budidaya,Grouper
+Rumput Laut,Rumput Laut,Rumput Laut,Seaweed
+Ikan Lainnya,Ikan Lainnya (Budidaya),Lainnya,Other farmed fish

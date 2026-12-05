@@ -1,0 +1,12 @@
+fisheries:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth            # lokal: login gcloud; CI (Block 10): service account via google-github-actions/auth
+      project: darhan-portfolio
+      dataset: fish_dev
+      location: US
+      threads: 4
+      job_execution_timeout_seconds: 300
+      priority: interactive
