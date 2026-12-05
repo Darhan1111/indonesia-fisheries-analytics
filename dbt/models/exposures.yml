@@ -1,0 +1,18 @@
+version: 2
+
+exposures:
+  - name: fisheries_dashboard
+    label: Dashboard Ekonomi Perikanan Indonesia
+    type: dashboard
+    maturity: medium
+    # url: https://lookerstudio.google.com/...   <- isi setelah Block 14
+    description: >
+      Dashboard Looker Studio 2 halaman: (1) Indonesia - nilai & volume per provinsi (peta), komoditas,
+      harga per kg, tangkap vs budidaya; (2) Benchmark ASEAN - produksi per negara 2000-2024.
+    depends_on:
+      - ref('fct_fish_production')
+      - ref('dim_province')
+      - ref('dim_commodity')
+      - ref('fct_country_production')
+    owner:
+      name: Darhan

@@ -4,49 +4,101 @@ models:
   - name: fct_fish_production
     description: >
       Fakta produksi perikanan Indonesia (BPS) per tahun x provinsi x komoditas x subsektor, 2020-2023.
-      volume_ton dalam ton, value_idr dalam rupiah, price_idr_per_kg = value_idr / (volume_ton x 1000).
-      Data 2020 berstatus angka sementara (is_preliminary).
+      Sumber utama halaman "Indonesia" di dashboard.
     columns:
       - name: production_id
-        description: Surrogate key dari year, province, commodity, subsector.
+        description: Surrogate key (MD5) dari year, province, commodity, subsector.
         data_tests: [unique, not_null]
+      - name: year
+        description: Tahun data (2020-2023). Data 2024 di BPS identik dengan 2023 sehingga tidak dipakai.
       - name: province
+        description: Nama provinsi (38 provinsi, sudah termasuk pemekaran Papua 2022).
         data_tests:
           - relationships:
               arguments:
                 to: ref('dim_province')
                 field: province
+      - name: province_parent
+        description: Provinsi induk sebelum pemekaran 2022. Pakai kolom ini untuk tren antar tahun.
+      - name: island_group
+        description: Kelompok pulau (Sumatera, Jawa, Bali & Nusa Tenggara, Kalimantan, Sulawesi, Maluku, Papua).
       - name: commodity
+        description: Nama komoditas BPS (mis. Tuna, Udang, Rumput Laut).
         data_tests:
           - relationships:
               arguments:
                 to: ref('dim_commodity')
                 field: commodity
+      - name: commodity_group
+        description: Kelompok bisnis komoditas (mis. TTC, Ikan Air Tawar, Rumput Laut).
+      - name: subsector
+        description: tangkap_laut (perikanan tangkap di laut) atau budidaya.
       - name: volume_ton
+        description: Volume produksi dalam ton.
         data_tests: [non_negative]
       - name: value_idr
+        description: Nilai produksi dalam rupiah (sudah dinormalisasi dari ribu rupiah untuk 2020-2022).
         data_tests: [non_negative]
       - name: price_idr_per_kg
+        description: >
+          Harga per kg = value_idr / (volume_ton x 1000). Untuk agregat, hitung SUM(value_idr) / (SUM(volume_ton) x 1000),
+          JANGAN AVG(price_idr_per_kg).
         data_tests: [non_negative]
+      - name: is_preliminary
+        description: TRUE jika BPS menandai angka sebagai sementara (*) - seluruh data 2020.
 
   - name: dim_province
     description: Dimensi provinsi dengan provinsi induk (pemekaran Papua), kelompok pulau, dan koordinat perkiraan.
     columns:
       - name: province
+        description: Nama provinsi (primary key).
         data_tests: [unique, not_null]
+      - name: province_parent
+        description: Provinsi induk sebelum pemekaran 2022.
+      - name: island_group
+        description: Kelompok pulau.
+      - name: latitude
+        description: Lintang titik tengah perkiraan provinsi.
+      - name: longitude
+        description: Bujur titik tengah perkiraan provinsi.
       - name: lat_long
-        description: Format "lat,long" untuk field geo Looker Studio.
+        description: Format "lat,long" untuk field geo Looker Studio (tipe Latitude, Longitude).
+      - name: is_new_province
+        description: TRUE untuk provinsi hasil pemekaran 2022 (Papua Selatan, Tengah, Pegunungan, Barat Daya).
 
   - name: dim_commodity
     description: Dimensi komoditas dengan kelompok bisnis dan nama Inggris.
     columns:
       - name: commodity
+        description: Nama komoditas (primary key).
         data_tests: [unique, not_null]
+      - name: commodity_group
+        description: Kelompok bisnis komoditas.
+      - name: commodity_name_en
+        description: Nama komoditas dalam bahasa Inggris.
 
   - name: fct_country_production
-    description: Produksi perikanan per negara x tahun x sumber (capture/aquaculture), FAO 2000-2024, dalam ton.
+    description: >
+      Produksi perikanan per negara x tahun x sumber (capture/aquaculture), FAO Global Production 2000-2024, dalam ton.
+      Sumber halaman "ASEAN Benchmark" di dashboard.
     columns:
       - name: country_production_id
+        description: Surrogate key (MD5) dari country_code, year, production_source.
         data_tests: [unique, not_null]
+      - name: country_code
+        description: Kode negara UN M49 (Indonesia = 360).
+      - name: country_name
+        description: Nama negara (bahasa Inggris, versi FAO).
+      - name: iso3_code
+        description: Kode ISO 3 huruf (IDN, MYS, ...), berguna untuk peta dunia.
+      - name: year
+        description: Tahun data (2000-2024).
+      - name: production_source
+        description: capture (tangkap) atau aquaculture (budidaya air tawar + laut + payau).
       - name: quantity_tonnes
+        description: Total produksi dalam ton berat hidup.
         data_tests: [not_null, non_negative]
+      - name: n_species
+        description: Jumlah spesies yang dilaporkan negara tsb ke FAO (ukuran detail pelaporan, bukan keragaman hayati).
+      - name: is_indonesia
+        description: TRUE untuk Indonesia - dipakai untuk warna aksen di chart.

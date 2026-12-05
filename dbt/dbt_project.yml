@@ -16,6 +16,10 @@ clean-targets: ["target", "dbt_packages"]
 # BigQuery sandbox: tidak ada DML -> JANGAN pakai incremental
 models:
   fisheries:
+    # Deskripsi dari yml ikut ditulis ke BigQuery (terlihat di console & Looker Studio)
+    +persist_docs:
+      relation: true
+      columns: true
     staging:
       +materialized: view
     intermediate:
