@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: gfw
+    description: >
+      Global Fishing Watch - AIS-based apparent fishing effort v3 (dataset publik BigQuery, lokasi US).
+      Lisensi CC BY-NC 4.0, wajib atribusi "Global Fishing Watch". Data 2024 masih provisional.
+      https://zenodo.org/records/14982712
+    database: global-fishing-watch        # project milik GFW, bukan darhan-portfolio
+    schema: fishing_effort_v3
+    tables:
+      - name: fleet_monthly_10_v3
+        description: >
+          Jam aktivitas kapal per sel grid 0,1 derajat per bulan, dipecah per bendera (flag) dan alat tangkap (geartype).
+          Dipartisi per kolom date (awal bulan). JANGAN SELECT * : selalu filter date.
+        # Sengaja TANPA data_tests di sini: test di source akan scan seluruh tabel global (mahal).

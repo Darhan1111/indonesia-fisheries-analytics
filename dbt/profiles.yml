@@ -11,6 +11,7 @@ fisheries:
       threads: 4
       job_execution_timeout_seconds: 300
       priority: interactive
+      maximum_bytes_billed: 20000000000 # 20 GB, query lebih besar ditolak
 
     # GitHub Actions CI: kredensial service account dari google-github-actions/auth,
     # tulis ke dataset TERPISAH fish_ci supaya PR tidak mengubah data dashboard
@@ -23,3 +24,4 @@ fisheries:
       threads: 4
       job_execution_timeout_seconds: 300
       priority: interactive
+      maximum_bytes_billed: 20000000000 # 20 GB, query lebih besar ditolak

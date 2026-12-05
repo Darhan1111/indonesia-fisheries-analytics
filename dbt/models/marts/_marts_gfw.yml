@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: fct_fishing_effort_monthly
+    description: >
+      Aktivitas penangkapan ikan (jam) per bulan x negara bendera x alat tangkap di kotak perkiraan perairan Indonesia,
+      2020-2024. Sumber Global Fishing Watch (AIS). Keterbatasan: kotak bukan batas ZEE resmi; hanya kapal yang memakai
+      AIS (banyak kapal kecil Indonesia tidak memakai AIS, jadi angka ini underestimate); data 2024 provisional.
+    columns:
+      - name: effort_id
+        description: Surrogate key dari month_start, flag, geartype.
+        data_tests: [unique, not_null]
+      - name: month_start
+        description: Tanggal awal bulan.
+        data_tests: [not_null]
+      - name: flag
+        description: Negara bendera kapal (ISO3). IDN = Indonesia.
+        data_tests: [not_null]
+      - name: is_indonesian_flag
+        description: TRUE kalau kapal berbendera Indonesia.
+      - name: geartype
+        description: Jenis alat tangkap hasil klasifikasi GFW (mis. trawlers, drifting_longlines, purse_seines).
+        data_tests: [not_null]
+      - name: fishing_hours
+        description: Total jam menangkap ikan (deteksi model GFW).
+        data_tests: [not_null, non_negative]
+      - name: ais_hours
+        description: Total jam kapal terlihat di area (semua aktivitas).
+        data_tests: [non_negative]
+      - name: n_fishing_cells
+        description: Jumlah sel grid 0,1 derajat (±11 km) yang punya aktivitas menangkap ikan bulan itu.
+      - name: is_provisional
+        description: TRUE untuk data 2024 (masih provisional menurut GFW).
