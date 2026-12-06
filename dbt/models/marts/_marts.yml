@@ -22,6 +22,13 @@ models:
         description: Provinsi induk sebelum pemekaran 2022. Pakai kolom ini untuk tren antar tahun.
       - name: island_group
         description: Kelompok pulau (Sumatera, Jawa, Bali & Nusa Tenggara, Kalimantan, Sulawesi, Maluku, Papua).
+      - name: latitude
+        description: Lintang titik tengah perkiraan provinsi (dari seed province_mapping).
+      - name: longitude
+        description: Bujur titik tengah perkiraan provinsi.
+      - name: lat_long
+        description: Format "lat,long" untuk peta Looker Studio (set tipe field = Geo > Latitude, Longitude).
+        data_tests: [not_null]
       - name: commodity
         description: Nama komoditas BPS (mis. Tuna, Udang, Rumput Laut).
         data_tests:
@@ -33,6 +40,12 @@ models:
         description: Kelompok bisnis komoditas (mis. TTC, Ikan Air Tawar, Rumput Laut).
       - name: subsector
         description: tangkap_laut (perikanan tangkap di laut) atau budidaya.
+      - name: subsector_label
+        description: Label subsektor untuk dashboard ("Tangkap laut" / "Budidaya").
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Tangkap laut", "Budidaya"]
       - name: volume_ton
         description: Volume produksi dalam ton.
         data_tests: [non_negative]
@@ -43,6 +56,14 @@ models:
         description: >
           Harga per kg = value_idr / (volume_ton x 1000). Untuk agregat, hitung SUM(value_idr) / (SUM(volume_ton) x 1000),
           JANGAN AVG(price_idr_per_kg).
+        data_tests: [non_negative]
+      - name: volume_ton_priced
+        description: Volume (ton) hanya untuk baris yang volume DAN nilainya tersedia. Penyebut harga tertimbang.
+        data_tests: [non_negative]
+      - name: value_idr_priced
+        description: >
+          Nilai (Rp) hanya untuk baris yang volume DAN nilainya tersedia. Harga tertimbang di dashboard =
+          SUM(value_idr_priced) / (SUM(volume_ton_priced) x 1000).
         data_tests: [non_negative]
       - name: is_preliminary
         description: TRUE jika BPS menandai angka sebagai sementara (*) - seluruh data 2020.
